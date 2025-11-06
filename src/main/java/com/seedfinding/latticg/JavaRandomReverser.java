@@ -142,10 +142,10 @@ public class JavaRandomReverser extends RandomReverser{
         long maxSeedDiff = (maxLong << 24) + 0xffffff;
 
         addMeasuredSeedLinearCombination(minSeedDiff, maxSeedDiff, new long[]{ 1, 2 }, new long[]{ 1, -1 }, addAdditionalDimensions, false);
-        this.filteredSkips.add(new FilteredSkip(this.currentCallIndex, (rand) -> {
-            float val = rand.nextFloat() - rand.nextFloat();
-            return val >= min && val <= max;
-        }));
+//        this.filteredSkips.add(new FilteredSkip(this.currentCallIndex, (rand) -> {
+//            float val = rand.nextFloat() - rand.nextFloat();
+//            return val >= min && val <= max;
+//        }));
         addUnmeasuredSeeds(2);
     }
 

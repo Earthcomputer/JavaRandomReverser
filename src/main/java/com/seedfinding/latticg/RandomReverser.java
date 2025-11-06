@@ -424,7 +424,7 @@ public class RandomReverser {
         Rand rand = Rand.ofInternalSeed(lcg, 0L);
 
         for (int i = 0; i < dimensions; i++) {
-            offset.set(i, new BigFraction(rand.getSeed()));
+            offset.set(i, offsetOverrides.get(i) != null ? new BigFraction(offsetOverrides.get(i)) : new BigFraction(rand.getSeed()));
 
             if (i != dimensions - 1) {
                 rand.advance(callIndices.get(i + 1) - callIndices.get(i));
@@ -439,7 +439,7 @@ public class RandomReverser {
     public static final class GenerationInfo {
         public final int dimensions;
         public final BigMatrix basis;
-        public final BigVector offset;
+        public BigVector offset;
         public final LCG r;
         public final double successChance;
 
@@ -449,6 +449,11 @@ public class RandomReverser {
             this.offset = offset;
             this.r = r;
             this.successChance = successChance;
+        }
+
+        @Override
+        public String toString() {
+            return basis + ", " + BigMatrixUtil.inverse(basis).multiply(new BigFraction(1L << 48)) + ", " + offset;
         }
     }
 

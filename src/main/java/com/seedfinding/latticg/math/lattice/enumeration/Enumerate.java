@@ -13,6 +13,7 @@ public class Enumerate {
         BigMatrix rootInverse = BigMatrixUtil.inverse(basis);
         BigVector rootOrigin = rootInverse.multiply(origin);
 
+        System.out.println(basis + ", " + origin + ", " + rootInverse + ", " + rootOrigin);
         return EnumerateRt.enumerate(basis, origin, constraints, rootInverse, rootOrigin);
     }
 
